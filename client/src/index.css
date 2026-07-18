@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14161F;
+  --color-paper: #FAF9F6;
+  --color-paper-dim: #F0EEE9;
+  --color-signal: #3654F0;
+  --color-signal-dark: #2841C7;
+  --color-coral: #FF5A44;
+  --color-mint: #17A673;
+  --color-amber: #F5A623;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply bg-signal text-white px-4 py-2 rounded-md font-medium
+           hover:bg-signal-dark disabled:opacity-50 disabled:cursor-not-allowed
+           transition-colors duration-150;
+  }
+
+  .btn-secondary {
+    @apply bg-ink text-white px-4 py-2 rounded-md font-medium
+           hover:bg-black disabled:opacity-50
+           transition-colors duration-150;
+  }
+
+  .btn-danger {
+    @apply bg-white text-coral border border-coral/30 px-4 py-2 rounded-md font-medium
+           hover:bg-coral hover:text-white disabled:opacity-50
+           transition-colors duration-150;
+  }
+
+  .btn-ghost {
+    @apply text-ink/70 hover:text-signal transition-colors duration-150;
+  }
+
+  /* Form fields */
+  .field-label {
+    @apply block text-sm font-medium text-ink/70 mb-1.5;
+  }
+
+  .field-input {
+    @apply w-full px-3.5 py-2.5 bg-white border border-ink/10 rounded-md
+           focus:outline-none focus:ring-2 focus:ring-signal/40 focus:border-signal
+           transition-shadow duration-150;
+  }
+
+  /* Tags / badges -- each written out in full since Tailwind v4's @apply
+     cannot chain onto another custom component class */
+  .tag-category {
+    @apply inline-block text-xs font-mono font-medium tracking-wide uppercase
+           px-2 py-1 rounded bg-signal/10 text-signal-dark;
+  }
+
+  .tag-live {
+    @apply inline-block text-xs font-mono font-medium tracking-wide uppercase
+           px-2 py-1 rounded bg-coral/10 text-coral;
+  }
+
+  /* Ticket stub -- the signature component.
+     A perforated divider with punched notches, like tearing an event ticket. */
+  .ticket-stub {
+    @apply relative bg-white rounded-xl shadow-sm hover:shadow-md
+           transition-shadow duration-200 overflow-hidden;
+  }
+
+  .ticket-perforation {
+    @apply relative border-t-2 border-dashed border-ink/15 mx-0;
+  }
+
+  .ticket-perforation::before,
+  .ticket-perforation::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    width: 16px;
+    height: 16px;
+    background: var(--color-paper);
+    border-radius: 9999px;
+  }
+
+  .ticket-perforation::before {
+    left: -8px;
+  }
+
+  .ticket-perforation::after {
+    right: -8px;
+  }
+
+  .ticket-meta {
+    @apply font-mono text-sm tracking-tight tabular-nums;
+  }
+}
